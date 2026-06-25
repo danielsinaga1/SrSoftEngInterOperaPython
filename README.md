@@ -27,16 +27,27 @@ pip install -r requirements.txt
 
 # 2. Prove all 5 constraints pass
 python verify.py
-
-# 3. Terminal A — start the API server
-uvicorn api:app --reload --port 8000
-
-# 4. Terminal B — start the frontend
-cd frontend
-npm install
-npm run dev
-# opens at http://localhost:5173
 ```
+
+Open **two separate terminals**, both from the project root (`interopera-compliance/`):
+
+**Terminal 1 — API Server**
+```bash
+uvicorn api:app --reload --port 8001
+```
+
+**Terminal 2 — Frontend**
+```bash
+cd frontend
+npm install        # first time only
+npm run dev
+```
+
+Then open **http://localhost:5173** in your browser.
+
+> **Port note:** The Vite dev server (`frontend/vite.config.ts`) is configured to proxy
+> `/api/*` requests to `http://localhost:8001`. Both terminals must be running at the same
+> time for the dashboard to load data.
 
 ---
 
@@ -48,7 +59,7 @@ The API server runs the compliance engine and exposes results over HTTP.
 
 ```bash
 # From the project root (interopera-compliance/)
-uvicorn api:app --reload --port 8000
+uvicorn api:app --reload --port 8001
 ```
 
 Available endpoints (all return JSON):
@@ -63,25 +74,45 @@ Available endpoints (all return JSON):
 
 The engine runs lazily on the first request per firm and caches the result in memory. Subsequent requests for the same firm are instant.
 
-Interactive API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+Interactive API docs: [http://localhost:8001/docs](http://localhost:8001/docs)
 
 ### Frontend Dev Server
 
 ```bash
+# From the project root
 cd frontend
-npm install       # first time only
+
+# Install dependencies (first time only)
+npm install
+
+# Start the dev server
 npm run dev
-# Visit http://localhost:5173
 ```
 
-The Vite dev server proxies all `/api/*` requests to `http://localhost:8000`, so no CORS configuration is needed in development. Both servers must be running simultaneously.
+The dev server starts at **http://localhost:5173**.
+
+Vite proxies all `/api/*` requests to `http://localhost:8001` (configured in
+`frontend/vite.config.ts`), so no CORS setup is needed. The API server on port 8001
+must be running first.
+
+**Troubleshooting — port already in use:**
+```powershell
+# Find which process occupies port 8001
+netstat -ano | findstr ":8001"
+
+# Kill it (replace <PID> with the number from the output above)
+taskkill /PID <PID> /F
+
+# Then restart
+uvicorn api:app --reload --port 8001
+```
 
 ### Environment Variables (optional)
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | *(unset)* | Enables LLM narrative layer (falls back to deterministic if unset) |
-| `VITE_API_URL` | `""` (uses Vite proxy) | Set to the backend origin in production, e.g. `http://api:8000` |
+| `VITE_API_URL` | `""` (uses Vite proxy) | Override in production, e.g. `http://api:8001` |
 
 ---
 
@@ -120,13 +151,13 @@ Outputs are written to `out/`:
 # Build and run both API and frontend
 docker compose up
 
-# API available at http://localhost:8000
+# API available at http://localhost:8001
 # Frontend available at http://localhost:5173
 ```
 
 The `docker-compose.yml` defines two services:
-- **`api`** — Python 3.11 image running `uvicorn api:app`
-- **`frontend`** — Node 20 image running `npm run dev` (points `VITE_API_URL` to the API service)
+- **`api`** — Python 3.11 image running `uvicorn api:app --port 8001`
+- **`frontend`** — Node 20 image running `npm run dev` (sets `VITE_API_URL=http://api:8001`)
 
 ---
 

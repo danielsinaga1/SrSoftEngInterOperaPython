@@ -2,10 +2,10 @@ services:
   api:
     build: .
     ports:
-      - "8000:8000"
+      - "8001:8001"
     volumes:
       - ./out:/app/out
-    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    command: uvicorn api:app --host 0.0.0.0 --port 8001
     # Optional: enable LLM narrative layer
     # environment:
     #   - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
@@ -18,7 +18,7 @@ services:
     ports:
       - "5173:5173"
     environment:
-      - VITE_API_URL=http://api:8000
+      - VITE_API_URL=http://api:8001
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
     depends_on:
       - api
