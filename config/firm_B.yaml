@@ -1,0 +1,24 @@
+# Firm B — same fund, same holdings, three differing house conventions.
+# This file alone reproduces Firm B's answer key. No engine code is changed.
+firm: "Firm B"
+
+non_ig:
+  # Convention 1: "fallen angels" (current rating below IG) count toward the
+  # non-IG aggregate even if their asset class is Investment Grade Corporate.
+  include_fallen_angels: true
+
+gre_concentration:
+  # Convention 2: GREs sharing a parent_issuer are aggregated and tested as one
+  # group against the 12% cap.
+  aggregation: "parent"        # issuer | parent
+
+utilization:
+  # Convention 3: utilization reported as truncated basis points (58.333% -> 5833 bps).
+  format: "bps_truncated"      # percent | bps_truncated
+
+rounding:
+  percent_decimals: 1
+  duration_decimals: 2
+
+gates:
+  review_confidence_threshold: 0.80

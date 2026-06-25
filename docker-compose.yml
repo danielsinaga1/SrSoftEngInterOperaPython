@@ -1,0 +1,9 @@
+services:
+  compliance:
+    build: .
+    # Persist generated reports + audit log to the host ./out directory.
+    volumes:
+      - ./out:/app/out
+    # Optional: pass an API key to enable the LLM narrative layer.
+    # environment:
+    #   - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}

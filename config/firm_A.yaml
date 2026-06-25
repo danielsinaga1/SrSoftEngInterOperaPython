@@ -1,0 +1,22 @@
+# Firm A — default reading of the guidelines.
+# Switching to Firm B requires NO engine-code edit: see config/firm_B.yaml.
+firm: "Firm A"
+
+non_ig:
+  # The aggregate non-IG bucket is High Yield + Structured Credit only.
+  include_fallen_angels: false
+
+gre_concentration:
+  # GRE cap is tested per individual issuer.
+  aggregation: "issuer"        # issuer | parent
+
+utilization:
+  format: "percent"            # percent | bps_truncated
+
+rounding:
+  percent_decimals: 1
+  duration_decimals: 2
+
+gates:
+  # Extracted graph nodes below this confidence are held for human review.
+  review_confidence_threshold: 0.80
