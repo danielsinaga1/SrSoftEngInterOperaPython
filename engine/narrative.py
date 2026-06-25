@@ -1,5 +1,4 @@
 """
-engine/narrative.py
 The ONLY place the language model may act — and it may write prose only.
 
 Two modes:

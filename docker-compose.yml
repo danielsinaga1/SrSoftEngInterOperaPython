@@ -1,9 +1,24 @@
 services:
-  compliance:
+  api:
     build: .
-    # Persist generated reports + audit log to the host ./out directory.
+    ports:
+      - "8000:8000"
     volumes:
       - ./out:/app/out
-    # Optional: pass an API key to enable the LLM narrative layer.
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    # Optional: enable LLM narrative layer
     # environment:
     #   - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://api:8000
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - api

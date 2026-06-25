@@ -1,5 +1,4 @@
 """
-engine/graph.py
 A small, dependency-free property graph.
 
 Design intent (maps to constraint 2 — traceability):
@@ -32,6 +31,7 @@ class Provenance:
             "page": self.page,
             "chunk_id": self.chunk_id,
             "passage_summary": passage_summary,
+            "extraction_confidence": self.extraction_confidence,
         }
 
 

@@ -1,5 +1,4 @@
 """
-engine/audit.py
 Persistent, append-only audit log (the record an examiner replays).
 
 Immutability is enforced two ways, both demonstrable:
@@ -78,7 +77,7 @@ class AuditLog:
         return row_hash
 
     def verify_chain(self) -> bool:
-        """Recompute the chain; return True iff intact."""
+        
         prev = GENESIS
         for seq, ts, run_id, event, trigger, data_json, prev_hash, row_hash in \
                 self.conn.execute(

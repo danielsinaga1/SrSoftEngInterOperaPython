@@ -1,5 +1,4 @@
 """
-engine/report.py
 Populate the provided report_template.xlsx with computed figures. The Source
 column carries the graph path and the doc/page citation, so the spreadsheet
 itself is traceable. Writes a fresh copy; never mutates the template.

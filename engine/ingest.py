@@ -1,5 +1,4 @@
 """
-engine/ingest.py
 Ingest the two source documents into one knowledge graph.
 
   * Holdings CSV  -> Position / Issuer nodes (provenance = file + row).

@@ -1,5 +1,4 @@
 """
-engine/compute.py
 The computation layer. THE ONLY place numbers are produced.
 
 Properties:
